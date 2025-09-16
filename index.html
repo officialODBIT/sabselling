@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault - Premium In-Game Items</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #7b61ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #00d4ff, #7b61ff);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            background: linear-gradient(45deg, #00d4ff, #7b61ff);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .cart-count {
+            background: #ff4757;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge-icon {
+            width: 24px;
+            height: 24px;
+            fill: #00d4ff;
+        }
+
+        /* Filters */
+        .filters {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2rem 0;
+            margin: 2rem 0;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .filter-select, .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 0.8rem;
+            color: white;
+            min-width: 150px;
+        }
+
+        .filter-select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        /* Product Grid */
+        .products-section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ffffff, #7b61ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #7b61ff, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .rarity-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .legendary { background: linear-gradient(45deg, #ff6b35, #f7931e); }
+        .epic { background: linear-gradient(45deg, #9b59b6, #8e44ad); }
+        .rare { background: linear-gradient(45deg, #3498db, #2980b9); }
+        .common { background: linear-gradient(45deg, #95a5a6, #7f8c8d); }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-game {
+            color: #00d4ff;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, #00d4ff, #7b61ff);
+            border: none;
+            padding: 1rem;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .trust-badges {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">🎮 GameVault</div>
+                <ul class="nav-links">
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#items">Items</a></li>
+                    <li><a href="#support">Support</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Premium Gaming Items</h1>
+                <p>Secure, instant delivery of rare skins, weapons, and collectibles</p>
+                
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <svg class="badge-icon" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                        </svg>
+                        <span>Secure Trading</span>
+                    </div>
+                    <div class="trust-badge">
+                        <svg class="badge-icon" viewBox="0 0 24 24">
+                            <path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                        </svg>
+                        <span>24/7 Support</span>
+                    </div>
+                    <div class="trust-badge">
+                        <svg class="badge-icon" viewBox="0 0 24 24">
+                            <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/>
+                        </svg>
+                        <span>Instant Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <div class="container">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Search Items</label>
+                        <input type="text" class="search-input" placeholder="Search for items..." onkeyup="filterProducts()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Game</label>
+                        <select class="filter-select" id="gameFilter" onchange="filterProducts()">
+                            <option value="">All Games</option>
+                            <option value="CS2">Counter-Strike 2</option>
+                            <option value="Valorant">Valorant</option>
+                            <option value="Fortnite">Fortnite</option>
+                            <option value="Apex">Apex Legends</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Rarity</label>
+                        <select class="filter-select" id="rarityFilter" onchange="filterProducts()">
+                            <option value="">All Rarities</option>
+                            <option value="">Secret</option>
+                            <option value="">Brainrot God</option>
+                            <option value="legendary">Legendary</option>
+                            <option value="epic">Epic</option>
+                            <option value="rare">Rare</option>
+                            <option value="common">Common</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <select class="filter-select" id="priceFilter" onchange="filterProducts()">
+                            <option value="">All Prices</option>
+                            <option value="0-25">$0 - $25</option>
+                            <option value="25-100">$25 - $100</option>
+                            <option value="100-500">$100 - $500</option>
+                            <option value="500+">$500+</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="container">
+                <h2 class="section-title">Featured Items</h2>
+                <div class="product-grid" id="productGrid">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let cart = [];
+        let products = [
+            {
+                id: 1,
+                name: "Dragon Lore AWP",
+                game: "CS2",
+                price: 2500,
+                rarity: "legendary",
+                emoji: "🔫"
+            },
+            {
+                id: 2,
+                name: "Karambit Fade",
+                game: "CS2",
+                price: 1800,
+                rarity: "legendary",
+                emoji: "🔪"
+            },
+            {
+                id: 3,
+                name: "Prime Vandal",
+                game: "Valorant",
+                price: 85,
+                rarity: "epic",
+                emoji: "⚡"
+            },
+            {
+                id: 4,
+                name: "Reaper Phantom",
+                game: "Valorant",
+                price: 95,
+                rarity: "epic",
+                emoji: "💀"
+            },
+            {
+                id: 5,
+                name: "Galaxy Pickaxe",
+                game: "Fortnite",
+                price: 25,
+                rarity: "rare",
+                emoji: "⛏️"
+            },
+            {
+                id: 6,
+                name: "Black Knight Skin",
+                game: "Fortnite",
+                price: 350,
+                rarity: "legendary",
+                emoji: "🛡️"
+            },
+            {
+                id: 7,
+                name: "Wraith Heirloom",
+                game: "Apex",
+                price: 150,
+                rarity: "legendary",
+                emoji: "🗡️"
+            },
+            {
+                id: 8,
+                name: "Octane Stim",
+                game: "Apex",
+                price: 45,
+                rarity: "rare",
+                emoji: "💉"
+            },
+            {
+                id: 9,
+                name: "AK-47 Redline",
+                game: "CS2",
+                price: 180,
+                rarity: "rare",
+                emoji: "🔫"
+            },
+            {
+                id: 10,
+                name: "Butterfly Knife",
+                game: "CS2",
+                price: 750,
+                rarity: "legendary",
+                emoji: "🦋"
+            },
+            {
+                id: 11,
+                name: "Ion Operator",
+                game: "Valorant",
+                price: 75,
+                rarity: "epic",
+                emoji: "⚡"
+            },
+            {
+                id: 12,
+                name: "Raven Outfit",
+                game: "Fortnite",
+                price: 20,
+                rarity: "common",
+                emoji: "🖤"
+            }
+        ];
+
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <span>${product.emoji}</span>
+                        <div class="rarity-badge ${product.rarity}">${product.rarity.toUpperCase()}</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-game">${product.game}</p>
+                        <div class="product-price">$${product.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            
+            // Add visual feedback
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '✓ Added!';
+            button.style.background = 'linear-gradient(45deg, #00ff88, #00d4ff)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(45deg, #00d4ff, #7b61ff)';
+            }, 1000);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function toggleCart() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            let cartItems = cart.map(item => `${item.name} - $${item.price}`).join('\n');
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`Cart Items:\n${cartItems}\n\nTotal: $${total}`);
+        }
+
+        function filterProducts() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+            const gameFilter = document.getElementById('gameFilter').value;
+            const rarityFilter = document.getElementById('rarityFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+
+            let filtered = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+                const matchesGame = !gameFilter || product.game === gameFilter;
+                const matchesRarity = !rarityFilter || product.rarity === rarityFilter;
+                
+                let matchesPrice = true;
+                if (priceFilter) {
+                    if (priceFilter === '0-25') matchesPrice = product.price <= 25;
+                    else if (priceFilter === '25-100') matchesPrice = product.price > 25 && product.price <= 100;
+                    else if (priceFilter === '100-500') matchesPrice = product.price > 100 && product.price <= 500;
+                    else if (priceFilter === '500+') matchesPrice = product.price > 500;
+                }
+
+                return matchesSearch && matchesGame && matchesRarity && matchesPrice;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // Initialize the page
+        renderProducts();
+    </script>
+</body>
+</html>
